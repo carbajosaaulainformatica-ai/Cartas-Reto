@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álbum de Cromos Digital</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #album {
+      display: grid;
+      grid-template-columns: repeat(4, 120px);
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .cromo {
+      width: 120px;
+      height: 160px;
+      border: 2px dashed #aaa;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      font-size: 14px;
+      color: #777;
+    }
+    .cromo img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Álbum de Cromos Digital</h1>
+  <p>Haz clic en el botón para abrir un sobre y conseguir un cromo.</p>
+  <button onclick="abrirSobre()">Abrir sobre</button>
+
+  <div id="album"></div>
+
+  <script>
+    const cromos = [
+      "https://via.placeholder.com/120x160/ff6666/ffffff?text=Cromo+1",
+      "https://via.placeholder.com/120x160/66ccff/ffffff?text=Cromo+2",
+      "https://via.placeholder.com/120x160/99ff99/ffffff?text=Cromo+3",
+      "https://via.placeholder.com/120x160/ffcc66/ffffff?text=Cromo+4",
+      "https://via.placeholder.com/120x160/cc99ff/ffffff?text=Cromo+5",
+      "https://via.placeholder.com/120x160/ff99cc/ffffff?text=Cromo+6",
+      "https://via.placeholder.com/120x160/66ffcc/ffffff?text=Cromo+7",
+      "https://via.placeholder.com/120x160/cccccc/000000?text=Cromo+8"
+    ];
+
+    let album = JSON.parse(localStorage.getItem("album")) || Array(cromos.length).fill(null);
+
+    function renderAlbum() {
+      const contenedor = document.getElementById("album");
+      contenedor.innerHTML = "";
+      album.forEach((cromo, index) => {
+        const div = document.createElement("div");
+        div.classList.add("cromo");
+        if (cromo) {
+          div.innerHTML = `<img src="${cromo}" alt="Cromo ${index+1}">`;
+        } else {
+          div.textContent = `Vacío`;
+        }
+        contenedor.appendChild(div);
+      });
+    }
+
+    function abrirSobre() {
+      const index = Math.floor(Math.random() * cromos.length);
+      album[index] = cromos[index];
+      localStorage.setItem("album", JSON.stringify(album));
+      renderAlbum();
+      alert("¡Has conseguido el Cromo " + (index+1) + "!");
+    }
+
+    renderAlbum();
+  </script>
+</body>
+</html>
